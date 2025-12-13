@@ -3,10 +3,13 @@ const router = express.Router();
 
 const {
     getAllExercises,
-    getExerciseById
+    getExerciseById,
+    createExercise
+
 } = require('../../controllers/exercises.controller');
 
 router.get('/', getAllExercises); // Obtener todos los ejercicios
 router.get('/:id', getExerciseById);
+router.post('/', createExercise);
 
 module.exports = router;

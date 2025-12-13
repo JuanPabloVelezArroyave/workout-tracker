@@ -19,12 +19,8 @@ const getAllExercises = (req, res) => {
         const { category, muscleGroup, search, limit } = req.query;
         let result = [...exercises];
 
-        if (category) {
-            result = result.filter(e => e.category === category.trim());
-        }
-        if (muscleGroup) {
-            result = result.filter(e => e.muscleGroup === muscleGroup.trim());
-        }
+        if (category) result = result.filter(e => e.category === category.trim());
+        if (muscleGroup) result = result.filter(e => e.muscleGroup === muscleGroup.trim());
         if (search) {
             const s = search.toLowerCase();
             result = result.filter(e =>
@@ -39,17 +35,9 @@ const getAllExercises = (req, res) => {
             }
         }
 
-        return res.status(200).json({
-            success: true,
-            data: result,
-            total: result.length
-        });
+        return res.status(200).json({ success: true, data: result, total: result.length });
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            error: "Error al listar ejercicios",
-            message: error.message
-        });
+        return res.status(500).json({ success: false, error: "Error al listar ejercicios", message: error.message });
     }
 };
 
@@ -60,23 +48,38 @@ const getExerciseById = (req, res) => {
         const exercise = exercises.find(e => e.id === id);
 
         if (!exercise) {
-            return res.status(404).json({
-                success: false,
-                error: "Ejercicio no encontrado"
-            });
+            return res.status(404).json({ success: false, error: "Ejercicio no encontrado" });
         }
 
-        return res.status(200).json({
-            success: true,
-            data: exercise
-        });
+        return res.status(200).json({ success: true, data: exercise });
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            error: "Error al obtener ejercicio",
-            message: error.message
-        });
+        return res.status(500).json({ success: false, error: "Error al obtener ejercicio", message: error.message });
     }
 };
 
-module.exports = { getAllExercises, getExerciseById };
+// Crear ejercicio
+const createExercise = (req, res) => {
+    try {
+        const { name, description, category, muscleGroup } = req.body;
+        if (!name || !description || !category || !muscleGroup) {
+            return res.status(400).json({ success: false, error: "name, description, category y muscleGroup son requeridos" });
+        }
+
+        const newExercise = {
+            id: randomUUID(),
+            name: String(name).trim(),
+            description: String(description).trim(),
+            category: String(category).trim(),
+            muscleGroup: String(muscleGroup).trim(),
+            createdAt: new Date().toISOString(),
+        };
+
+        exercises.push(newExercise);
+
+        return res.status(201).json({ success: true, message: "Ejercicio creado", data: newExercise });
+    } catch (error) {
+        return res.status(500).json({ success: false, error: "Error al crear ejercicio", message: error.message });
+    }
+};
+
+module.exports = { getAllExercises, getExerciseById, createExercise };
