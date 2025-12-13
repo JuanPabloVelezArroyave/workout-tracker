@@ -1,7 +1,7 @@
 {
   "name": "workout-tracker",
   "version": "1.0.0",
-  "description": "",
+  "description": "API RESTful para aplicación de seguimiento de entrenamientos",
   "main": "index.js",
   "scripts": {
     "start": "node src/app.js",
@@ -9,7 +9,7 @@
 
   },
   "keywords": [],
-  "author": "",
+  "author": "Juan Pablo Vélez",
   "license": "ISC",
   "devDependencies": {
     "nodemon": "^3.1.11"
