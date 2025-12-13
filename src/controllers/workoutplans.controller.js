@@ -224,10 +224,34 @@ const partialUpdateWorkoutPlan = (req, res) => {
     }
 };
 
-const deleteWorkoutPlan = (req, res) => {
-    return res.status(501).json({ success: false, error: 'TODO: DELETE /workoutplans/:id' });
-};
 
+
+
+
+const deleteWorkoutPlan = (req, res) => {
+    try {
+        const { id } = req.params;
+        const idx = workoutPlans.findIndex(p => p.id === id);
+
+        if (idx === -1) {
+            return res.status(404).json({ success: false, error: 'Workout plan no encontrado' });
+        }
+
+        const deleted = workoutPlans.splice(idx, 1)[0];
+
+        return res.status(200).json({
+            success: true,
+            message: 'Workout plan eliminado exitosamente',
+            data: { id: deleted.id, title: deleted.title, userId: deleted.userId }
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            error: 'Error al eliminar workout plan',
+            message: error.message
+        });
+    }
+};
 
 module.exports = {
     getAllWorkoutPlans,
