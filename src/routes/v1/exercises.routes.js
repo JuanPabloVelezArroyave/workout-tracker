@@ -1,10 +1,12 @@
-const express = require('express');
-const {
-getAllExercises,
-getExerciseById,
-} = require('../../controllers/exercises.controller');
+const express = require("express");
 const router = express.Router();
-// RUTAS GET (solo estas por ahora)
-router.get('/', getAllExercises);
+
+const {
+    getAllExercises,
+    getExerciseById
+} = require('../../controllers/exercises.controller');
+
+router.get('/', getAllExercises); // Obtener todos los ejercicios
 router.get('/:id', getExerciseById);
+
 module.exports = router;
