@@ -1,3 +1,4 @@
+
 // Estado en memoria (demo)
 let workoutPlans = [
     {
@@ -14,33 +15,72 @@ let workoutPlans = [
     }
 ];
 
+// Obtener todos los planes
 const getAllWorkoutPlans = (req, res) => {
     try {
         const { userId, search, limit } = req.query;
-        let result = workoutPlans;
+        let result = [...workoutPlans];
 
-        if (userId) result = result.filter(p => p.userId === String(userId).trim());
+        if (userId) {
+            result = result.filter(p => p.userId === String(userId).trim());
+        }
 
         if (search) {
             const s = String(search).toLowerCase();
             result = result.filter(p =>
-                p.title.toLowerCase().includes(s) || p.description.toLowerCase().includes(s)
+                p.title.toLowerCase().includes(s) ||
+                p.description.toLowerCase().includes(s)
             );
         }
 
-        if (limit && Number(limit) > 0) result = result.slice(0, Number(limit));
+        if (limit) {
+            const numLimit = parseInt(limit, 10);
+            if (!isNaN(numLimit) && numLimit > 0) {
+                result = result.slice(0, numLimit);
+            }
+        }
 
-        return res.status(200).json({ success: true, data: result, total: result.length });
+        return res.status(200).json({
+            success: true,
+            data: result,
+            total: result.length
+        });
     } catch (error) {
-        return res.status(500).json({ success: false, error: 'Error al listar workout plans', message: error.message });
+        return res.status(500).json({
+            success: false,
+            error: 'Error al listar workout plans',
+            message: error.message
+        });
     }
 };
 
+// Obtener plan por ID
 const getWorkoutPlanById = (req, res) => {
-    return res.status(501).json({ success: false, error: 'TODO: GET /workoutplans/:id' });
+    try {
+        const { id } = req.params;
+        const plan = workoutPlans.find(p => p.id === id);
+
+        if (!plan) {
+            return res.status(404).json({
+                success: false,
+                error: 'Workout plan no encontrado'
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            data: plan
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            error: 'Error al obtener workout plan',
+            message: error.message
+        });
+    }
 };
 
 module.exports = {
     getAllWorkoutPlans,
-    getWorkoutPlanById,
+    getWorkoutPlanById
 };
